@@ -281,9 +281,10 @@ def correct_centroid_using_transit_depth(centroid_x, centroid_y, transit_depth, 
     #     'y': -(centroid_y - avg_centroid_oot['y'] * transit_depth) + avg_centroid_oot['y']
     # }
 
+    # 'x' and avg_centroid_oot['x'] are in the same units (RA in degrees, or pixels), so no cos(dec) factor is needed
+    # here; the cos(dec) projection of the RA offset is applied once in compute_centroid_distance()
     corrected_centroid = {
-        'x': avg_centroid_oot['x'] - transitdepth_term * (centroid_x - avg_centroid_oot['x']) /
-             np.cos(centroid_y * np.pi / 180),
+        'x': avg_centroid_oot['x'] - transitdepth_term * (centroid_x - avg_centroid_oot['x']),
         'y': avg_centroid_oot['y'] - transitdepth_term * (centroid_y - avg_centroid_oot['y'])
     }
 
