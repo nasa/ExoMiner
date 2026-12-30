@@ -1123,7 +1123,7 @@ def create_example_stats(binned_timeseries, odd_even_flag, t_min_transit, t_max_
                        (binned_timeseries['flux_local'][0] <= t_max_transit)
     ind = np.argmin(binned_timeseries['flux_local'][1][loc_flux_it_bins])
     example_stats['transit_depth_hat'] = (1 - binned_timeseries['flux_local'][1][loc_flux_it_bins][ind]) * 1e6
-    example_stats['transit_depth_hat_se'] = binned_timeseries['flux_local'][1][loc_flux_it_bins][ind] * 1e6
+    example_stats['transit_depth_hat_se'] = binned_timeseries['flux_local'][2][loc_flux_it_bins][ind] * 1e6
 
     # odd/even flux
     # example_stats.update({f'odd_{key}': val for key, val in odd_data.items()
